@@ -4,38 +4,37 @@ import axios from "axios";
 import CountdownTimer from "../UI/CountdownTimer";
 import Skeleton from "../UI/Skeleton";
 
+const filterEndpoints = {
+  "": "https://us-central1-nft-cloud-functions.cloudfunctions.net/explore",
+  price_low_to_high:
+    "https://us-central1-nft-cloud-functions.cloudfunctions.net/explore?filter=price_low_to_high",
+  price_high_to_low:
+    "https://us-central1-nft-cloud-functions.cloudfunctions.net/explore?filter=price_high_to_low",
+  likes_high_to_low:
+    "https://us-central1-nft-cloud-functions.cloudfunctions.net/explore?filter=likes_high_to_low",
+};
+
 const ExploreItems = () => {
   const [visibleCount, setVisibleCount] = useState(8);
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [filter, setFilter] = useState("");
 
-  const filterEndpoints = {
-    "": "https://us-central1-nft-cloud-functions.cloudfunctions.net/explore",
-    price_low_to_high:
-      "https://us-central1-nft-cloud-functions.cloudfunctions.net/explore?filter=price_low_to_high",
-    price_high_to_low:
-      "https://us-central1-nft-cloud-functions.cloudfunctions.net/explore?filter=price_high_to_low",
-    likes_high_to_low:
-      "https://us-central1-nft-cloud-functions.cloudfunctions.net/explore?filter=likes_high_to_low",
-  };
-
   useEffect(() => {
+    async function fetchData() {
+      const endpoint = filterEndpoints[filter];
+      setLoading(true);
+      try {
+        const { data } = await axios.get(endpoint);
+        setData(data);
+      } catch (error) {
+        console.error(error);
+      } finally {
+        setLoading(false);
+      }
+    }
     fetchData();
   }, [filter]);
-
-  async function fetchData() {
-    setLoading(true);
-    try {
-      const endpoint = filterEndpoints[filter];
-      const { data } = await axios.get(endpoint);
-      setData(data);
-    } catch (error) {
-      console.error(error);
-    } finally {
-      setLoading(false);
-    }
-  }
 
   const handleFilterChange = (e) => {
     setFilter(e.target.value);
@@ -131,15 +130,15 @@ const ExploreItems = () => {
                         <button>Buy Now</button>
                         <div className="nft__item_share">
                           <h4>Share</h4>
-                          <a href="" target="_blank" rel="noreferrer">
+                          <Link to="" target="_blank" rel="noreferrer">
                             <i className="fa fa-facebook fa-lg"></i>
-                          </a>
-                          <a href="" target="_blank" rel="noreferrer">
+                          </Link>
+                          <Link to="" target="_blank" rel="noreferrer">
                             <i className="fa fa-twitter fa-lg"></i>
-                          </a>
-                          <a href="">
+                          </Link>
+                          <Link to="">
                             <i className="fa fa-envelope fa-lg"></i>
-                          </a>
+                          </Link>
                         </div>
                       </div>
                     </div>
