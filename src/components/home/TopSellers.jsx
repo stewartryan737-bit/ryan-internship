@@ -33,7 +33,7 @@ const TopSellers = () => {
             </div>
           </div>
 
-          <div className="col-md-12">
+          <div data-aos="fade" className="col-md-12">
             <ol className="author_list">
               {loading
                 ? new Array(12).fill(0).map((_, index) => (

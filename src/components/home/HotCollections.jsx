@@ -69,7 +69,7 @@ const HotCollections = () => {
           </div>
         </div>
 
-        <div className="row">
+        <div data-aos="fade-up" className="row">
           {loading ? (
             <div className="col-lg-12">
               <Skeleton>
